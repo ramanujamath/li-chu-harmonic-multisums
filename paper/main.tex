@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\cL}{\mathsf{L}}
+\newcommand{\cD}{\mathsf{D}}
+\newcommand{\cP}{\mathsf{P}}
+\newcommand{\DBW}{D_{\mathrm{BW}}}
+\newcommand{\sA}{\mathcal{A}}
+\newcommand{\sB}{\mathcal{B}}
+\newcommand{\sC}{\mathcal{C}}
+\newcommand{\sG}{\mathcal{G}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sq}{\sqrt3}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Evaluations of harmonic multisums arising from\\ thirteen hypergeometric transformations}
+\author{Sumit Kumar Jha\\[2pt]
+\small Plot No.~78, Jal Shakti Vihar, Phase II, Greater Noida, Uttar Pradesh, India\\
+\small \texttt{sumitkumarjha75@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Li and Chu proved thirteen transformations that turn certain slowly convergent series containing harmonic numbers into rapidly convergent hypergeometric series, whose terms shrink by a factor of about $-1/4$. Their transformations involve nine harmonic sums that they could not evaluate. We evaluate all nine. Seven of them are expressed through $\Li_2(-1/3)$, the Dirichlet $L$-value $L(2,\chi_{-3})$ and elementary constants; the remaining two also need the imaginary part of a trilogarithm at $1-e^{2\pi i/3}$. As a consequence, all thirteen accelerated series have closed forms. The method splits each sum according to residue classes modulo $3$ or $6$, expresses the pieces through sums over cube and sixth roots of unity, and reduces these to polylogarithms. We also give an equivalent, shorter form of one auxiliary rational series from Li and Chu's paper.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Harmonic numbers; hypergeometric series; colored Euler sums; polylogarithms; Dirichlet $L$-functions.
+
+\noindent\textbf{MSC 2020.} Primary 11M06; Secondary 33C20, 11M35, 33B30.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Chu and Zhang \cite{ChuZhang} found transformations of well-poised hypergeometric series (see \cite{Bailey} for the classical background) that accelerate convergence. Li and Chu have used them to evaluate many series of convergence rate $-1/4$ involving harmonic numbers \cite{LC23,LC25,LC26}. In \cite{LC26} they derived thirteen identities, numbered (19)--(31) there, each relating a rapidly convergent series to a slowly convergent harmonic sum. Nine distinct harmonic sums occur, and Li and Chu left their values open \cite[\S7.5]{LC26}; consequently the thirteen rapidly convergent series were not evaluated either.
+
+We evaluate the nine harmonic sums (Theorem~\ref{thm:nine}) and hence the thirteen series (Theorem~\ref{thm:thirteen}). We use the transformations of \cite{LC26} as they stand and do not reprove them. The nine sums are amenable to an elementary approach: their denominators are products of linear factors in $3k$ or $6k$, and their harmonic weights are supported on a few residue classes. Splitting by residue class, the sums become \emph{colored Euler sums}, that is, multiple sums whose terms carry roots of unity, as studied for instance by Zhao \cite{Zhao} and Xu and Wang \cite{XuWang}. Seven sums reduce to dilogarithms; the other two need a trilogarithm, and we specify the analytic continuation used.
+
+\subsection{Notation}\label{sec:notation}
+For integers $n\ge0$ we use the harmonic, odd harmonic and alternating harmonic numbers
+\[
+H_n=\sum_{j=1}^n\frac1j,\qquad O_n=\sum_{j=1}^n\frac1{2j-1},\qquad\bar H_n=\sum_{j=1}^n\frac{(-1)^{j-1}}j ,
+\]
+with empty sums equal to $0$. The Riemann and Hurwitz zeta functions are $\zeta(s)=\sum_{n\ge1}n^{-s}$ and $\zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}$ ($\Rea s>1$, $a>0$). We write $\Gamma$ for the gamma function, $\psi=\Gamma'/\Gamma$ for the digamma function, $\psi_1=\psi'$ for the trigamma function, and $\gamma$ for Euler's constant. Recall $\psi_1(a)=\zeta(2,a)$.
+
+Let $\chi_{-3}$ be the character modulo $3$ with $\chi_{-3}(n)=1,-1,0$ for $n\equiv1,2,0\pmod3$. Put
+\[
+\omega=e^{2\pi i/3},\qquad\xi=e^{\pi i/3},\qquad W=1-\omega=\tfrac32-\tfrac{\sq}2i .
+\]
+Note $\xi^2=\omega$ and $\xi^3=-1$. The logarithm $\log$ is the principal branch, with argument in $(-\pi,\pi]$. For $s=2,3$, the polylogarithm $\Li_s(z)=\sum_{n\ge1}z^n/n^s$ ($|z|\le1$) is continued analytically to $\C\setminus[1,\infty)$; this is its \emph{principal branch}. The Clausen function is $\mathrm{Cl}_2(\theta)=\sum_{n\ge1}\sin(n\theta)/n^2$.
+
+The answers involve the elementary constants $\pi$, $\ell_2=\log2$, $\ell_3=\log3$, $\zeta(3)$, and three further constants:
+\begin{equation}\label{eq:constants}
+\cL=L(2,\chi_{-3})=\sum_{n\ge1}\frac{\chi_{-3}(n)}{n^2},\qquad\cD=\Li_2(-1/3),\qquad\cP=\Ima\Li_3(W),
+\end{equation}
+where $\Li_3(W)$ is taken on the principal branch. Numerically $\cL=0.78130\ldots$, $\cD=-0.30903\ldots$, $\cP=-1.37724\ldots$.
+
+\subsection{The nine harmonic sums}
+Define the harmonic weights
+\begin{equation}\label{eq:weights}
+p_k=3H_{3k}-H_k,\qquad a_k=3H_{6k}-H_{2k},\qquad b_k=3O_{3k}-O_k,\qquad c_k=3\bar H_{6k}-\bar H_{2k}.
+\end{equation}
+The nine sums of \cite[\S7.5]{LC26} are
+\begin{align}
+S_1&=\sum_{k\ge0}\frac{(2k+1)\,p_k}{(3k+1)^2(3k+2)^2},&
+S_2&=\sum_{k\ge0}\frac{k\,p_k}{(3k-1)^2(3k+1)^2},\label{eq:S12}\\
+S_3&=\sum_{k\ge0}\frac{(2k+1)\,a_k}{(3k+1)(3k+2)(6k+1)(6k+5)},&
+S_4&=\sum_{k\ge0}\frac{(2k+1)\,b_k}{(3k+1)(3k+2)(6k+1)(6k+5)},\notag\\
+S_5&=\sum_{k\ge0}\frac{k\,b_k}{(3k+2)(3k-2)(6k+1)(1-6k)},&
+S_6&=\sum_{k\ge0}\frac{k\,c_k}{(3k-2)(3k+2)(6k-1)(6k+1)},\notag\\
+S_7&=\sum_{k\ge0}\frac{(4k+1)\,a_k}{(3k+1)(3k+2)(6k+1)(6k-1)},&
+S_8&=\sum_{k\ge0}\frac{(4k+1)\,a_k}{(3k-1)(3k+1)(6k+1)(6k+5)},\notag\\
+S_9&=\sum_{k\ge0}\frac{(1-4k)\,a_k}{(3k-1)(3k+1)(6k-5)(6k-1)}.\notag
+\end{align}
+No denominator vanishes for an integer $k\ge0$. The weights grow like $\log k$ and the rational factors decay like $k^{-3}$, so all nine series converge absolutely.
+
+\begin{theorem}\label{thm:nine}
+The two sums with weight $p_k$ are
+\begin{align}
+S_1&=-\frac2{\sq}\cP+\frac12\cL-\frac{2\pi^2}{27}+\frac\pi{3\sq}-\frac{\pi\ell_3^2}{6\sq}-\frac{13\pi^3}{162\sq},\label{eq:S1}\\
+S_2&=\frac{\cP}{2\sq}+\frac{\pi\ell_3^2}{24\sq}+\frac{\pi^3}{72\sq}+\frac{13}{108}\zeta(3),\label{eq:S2}
+\end{align}
+and the other seven are
+\begin{align}
+S_3&=\frac\cD9-\frac{4\ell_2^2}{27}+\frac{16\ell_2}{27}+\frac{\ell_3^2}{18}-\frac{5\pi^2}{162}-\frac\pi{36\sq},\label{eq:S3}\\
+S_4&=\frac\cD{18}+\frac{8\ell_2}{27}+\frac{\ell_3^2}{36}-\frac{13\pi^2}{324}+\frac{11\pi}{108\sq},\label{eq:S4}\\
+S_5&=\frac\cD{180}-\frac\cL{24}+\frac{2\ell_2}{135}+\frac{\ell_3^2}{360}-\frac{\pi^2}{3240},\label{eq:S5}\\
+S_6&=\frac\cL{30}-\frac2{135}\bigl(\ell_2^2+\ell_2\bigr),\label{eq:S6}\\
+S_7&=\frac\cL{12}+\frac{4\ell_2}{27}-\frac{2\pi\ell_3}{9\sq}+\frac{\pi^2}{27}-\frac\pi{54\sq},\label{eq:S7}\\
+S_8&=\frac{5\cL}{24}+\frac{4\ell_2}{27}-\frac{\pi\ell_3}{9\sq}+\frac{\pi^2}{162}-\frac{5\pi}{216\sq},\label{eq:S8}\\
+S_9&=-\frac{5\cL}{24}-\frac{4\ell_2}{27}-\frac{\pi\ell_3}{9\sq}+\frac{\pi^2}{162}-\frac{5\pi}{216\sq}.\label{eq:S9}
+\end{align}
+\end{theorem}
+
+Substituting these values into the transformations of \cite{LC26} evaluates the thirteen accelerated series; see Theorem~\ref{thm:thirteen} in Section~\ref{sec:thirteen}.
+
+\subsection{Organisation}
+Section~\ref{sec:fourier} develops the residue-class (Fourier) method and proves \eqref{eq:S3}--\eqref{eq:S9}. Section~\ref{sec:weight3} treats $S_1$ and $S_2$, which need a trilogarithm. Section~\ref{sec:thirteen} evaluates the thirteen accelerated series, and Section~\ref{sec:R29} discusses one rational series from \cite{LC26}. Appendix~\ref{app:defs} recalls the definitions of the accelerated series, and Appendix~\ref{app:verification} describes the accompanying verification scripts.
+
+%======================================================================
+\section{The residue-class method and the seven dilogarithmic sums}\label{sec:fourier}
+%======================================================================
+
+\subsection{Weights as periodic sums}
+Each weight in \eqref{eq:weights} has the form
+\begin{equation}\label{eq:hk}
+h_k(w)=\sum_{m=1}^{dk}\frac{w(m)}m
+\end{equation}
+for a $d$-periodic function $w$ on the positive integers. Listing the values $w(1),\dots,w(d)$:
+\begin{equation}\label{eq:wvec}
+\begin{gathered}
+p_k:\ d=3,\ w_p=(3,3,0);\qquad a_k:\ d=6,\ w_a=(3,3,0,3,3,0);\\
+b_k:\ d=6,\ w_b=(3,0,0,0,3,0);\qquad c_k:\ d=6,\ w_c=(3,-3,0,-3,3,0).
+\end{gathered}
+\end{equation}
+For example, $3H_{6k}$ gives weight $3$ to every $m\le6k$, and subtracting $H_{2k}=\sum_{j\le2k}3/(3j)$ removes the multiples of $3$; this gives $w_a$. The others are similar. In particular $c_k=2b_k-a_k$.
+
+\subsection{The double generating function}
+For $|x|<1$ and $|y|\le1$ let
+\[
+F(x,y)=\sum_{n>m\ge1}\frac{x^ny^m}{nm}.
+\]
+
+\begin{lemma}\label{lem:F}
+For $|x|<1$ and $|y|\le1$, $y\ne1$,
+\begin{align}
+F(x,y)&=\log(1-x)\log(1-y)-\Li_2\Bigl(\frac{y(1-x)}{y-1}\Bigr)+\Li_2\Bigl(\frac y{y-1}\Bigr),\label{eq:F}\\
+F(x,1)&=\tfrac12\log^2(1-x).\label{eq:F1}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Differentiating term by term, $\partial F/\partial x=\sum_{m\ge1}(y^m/m)\sum_{n>m}x^{n-1}=-\log(1-xy)/(1-x)$. Both sides of \eqref{eq:F} vanish at $x=0$ and have this $x$-derivative, which proves \eqref{eq:F}; letting $y\to1$ in the derivative gives \eqref{eq:F1}.
+\end{proof}
+
+Let $w$ be $6$-periodic, and define its discrete Fourier coefficients
+\[
+\hat w_q=\frac16\sum_{r=1}^6w(r)\,\xi^{-qr}\quad(0\le q\le5),\qquad\text{so that}\qquad w(m)=\sum_{q=0}^5\hat w_q\,\xi^{qm}.
+\]
+The generating function of $w$ is $\mathcal F_w(x)=\sum_{q=0}^5\hat w_q\,F(x,\xi^q)=\sum_{n>m\ge1}x^nw(m)/(nm)$. For the three weights in \eqref{eq:wvec} this gives
+\begin{align}
+\sA(x)&:=\mathcal F_{w_a}(x)=2F(x,1)-F(x,\omega)-F(x,\bar\omega),\label{eq:Agen}\\
+\sB(x)&:=\mathcal F_{w_b}(x)=F(x,1)+\tfrac12\bigl\{F(x,\xi)+F(x,\bar\xi)-F(x,\omega)-F(x,\bar\omega)\bigr\}-F(x,-1),\label{eq:Bgen}\\
+\sC(x)&:=\mathcal F_{w_c}(x)=F(x,\xi)+F(x,\bar\xi)-2F(x,-1),\label{eq:Cgen}
+\end{align}
+and $\sB=(\sA+\sC)/2$. Lemma~\ref{lem:F} gives
+\begin{equation}\label{eq:ACprime}
+\sA'(z)=\frac{\log(1+z+z^2)-2\log(1-z)}{1-z},\qquad\sC'(z)=\frac{2\log(1+z)-\log(1-z+z^2)}{1-z},
+\end{equation}
+with $\sA(0)=\sC(0)=0$. We need the values of $\sA,\sB,\sC$ at $z=\xi$ and $z=-1$ on the unit circle. These are defined by continuing $\sA$ and $\sC$ analytically from $z=0$ along the straight segments to $\xi$ and to $-1$, using \eqref{eq:ACprime}; equivalently, they are the radial (Abel) limits $\lim_{\rho\uparrow1}\mathcal F_w(\rho z)$. (The integrands in \eqref{eq:ACprime} have only integrable logarithmic singularities at these endpoints.) We use the three real numbers
+\[
+M_X=\Rea X(\xi)-X(-1)\quad(X=\sA,\sB,\sC),\qquad N_\sA=\Ima\sA(\xi).
+\]
+Then $M_\sB=(M_\sA+M_\sC)/2$; and $X(-1)$ is real.
+
+\subsection{Removing the residue-class restriction}
+For integers $r,s\notin\{0,-6,-12,\dots\}$ let
+\[
+Q(r,s)=\sum_{j\ge0}\frac1{(6j+r)(6j+s)}.
+\]
+Partial fractions give
+\begin{equation}\label{eq:Q}
+Q(r,s)=\frac{\psi(s/6)-\psi(r/6)}{6(s-r)}\quad(r\ne s),\qquad Q(r,r)=\frac{\psi_1(r/6)}{36}.
+\end{equation}
+
+\begin{lemma}[Residue-class decomposition]\label{lem:boundary}
+Let $w$ be $6$-periodic with $w(m)=0$ unless $m\equiv\pm1,\pm2\pmod6$. Let
+\[
+\rho(k)=\sum_{a\in I}\frac{\gamma_a}{6k+a},
+\]
+where $I$ is a finite subset of $\{\pm1,\pm2,\pm4,\pm5\}$ and the coefficients satisfy $\sum_{a\in I}\gamma_a=0$. Then
+\begin{equation}\label{eq:fourier}
+\sum_{k\ge0}\rho(k)\,h_k(w)=\frac16\sum_{p=1}^5\Bigl(\sum_{a\in I}\gamma_a\xi^{-pa}\Bigr)\mathcal F_w(\xi^p)+E(w;\gamma),
+\end{equation}
+where $\mathcal F_w(\xi^p)$ is the boundary value described above, and
+\begin{equation}\label{eq:Ecorr}
+E(w;\gamma)=-\sum_{a\in I,\,a>0}\gamma_a\!\!\sum_{\substack{s\in\{1,2,4,5\}\\s<a}}\!\!w(s)\,Q(a,s)+\sum_{a\in I,\,a<0}\gamma_a\!\!\sum_{\substack{s\in\{1,2,4,5\}\\s\ge6+a}}\!\!w(s)\,Q(6+a,s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\rho(k)=O(k^{-2})$ and $h_k(w)=O(\log(k+2))$, the left side converges absolutely, and we may insert a factor $\varrho^{6k+a}$ with $0<\varrho<1$ and let $\varrho\uparrow1$ at the end. Fix $a\in I$ and put $n=6k+a$; the term $\gamma_a/(6k+a)\cdot h_k(w)$ is to be compared with $\gamma_a\sum_{m<n}w(m)/(nm)$, the corresponding part of $\mathcal F_w$.
+
+If $a>0$, the sum $h_k(w)$ runs over $m\le6k$, whereas $m<n$ also allows $m=6k+s$ with $1\le s<a$. These extra terms contribute $\sum_{s<a}w(s)\sum_{k\ge0}1/((6k+a)(6k+s))=\sum_{s<a}w(s)Q(a,s)$, which must be subtracted. If $a<0$, write $n=6(k-1)+(6+a)$ with $k\ge1$ (the term $k=0$ vanishes because $h_0(w)=0$). Now $h_k(w)$ contains the indices $m=6(k-1)+s$ with $s\ge6+a$, which $m<n$ excludes; adding them back gives the second sum in \eqref{eq:Ecorr}. This accounts for $E(w;\gamma)$; these finite corrections converge absolutely by \eqref{eq:Q}.
+
+It remains to sum $\sum_a\gamma_a\sum_{n\equiv a\,(6)}\sum_{m<n}w(m)\varrho^n/(nm)$. Using the filter $\one_{n\equiv a\,(6)}=\frac16\sum_{p=0}^5\xi^{p(n-a)}$, this equals $\frac16\sum_{p}\bigl(\sum_a\gamma_a\xi^{-pa}\bigr)\mathcal F_w(\varrho\xi^p)$. The term $p=0$ drops out because $\sum_a\gamma_a=0$. Letting $\varrho\uparrow1$ gives \eqref{eq:fourier}.
+\end{proof}
+
+\subsection{The three dilogarithmic constants}
+
+\begin{lemma}\label{lem:MN}
+\begin{align}
+M_\sA&=-\frac{5\pi^2}{24}-\ell_2^2+\frac38\ell_3^2+\frac34\cD,\label{eq:MA}\\
+M_\sC&=\ell_2^2-\frac{\pi^2}3,\label{eq:MC}\\
+N_\sA&=\frac{\pi\ell_3}2-\frac{9\sq}8\cL.\label{eq:NA}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\emph{Antiderivatives.} Let
+\begin{align*}
+G_\sA(u)&=\Li_2(u/W)+\Li_2(u/\bar W)-\ell_3\log u+\log^2u,\\
+G_\sC(u)&=-\Li_2(u/\xi)-\Li_2(u/\bar\xi)+2\Li_2(u/2)-2\ell_2\log u .
+\end{align*}
+Since $u^2-3u+3=(u-W)(u-\bar W)$ and $1-u+u^2=(1-u/\xi)(1-u/\bar\xi)$, differentiation together with \eqref{eq:ACprime} shows
+\begin{equation}\label{eq:antider}
+\sA(z)=G_\sA(1-z)-G_\sA(1),\qquad\sC(z)=G_\sC(1-z)-G_\sC(1),
+\end{equation}
+first near $z=0$ and then, by continuation, along the segments to $z=-1$ and $z=\xi$.
+
+\emph{Evaluation of $\sA$.} Put $z_0=i/\sq$ and $u_0=(1-z_0)/2=W/3$. The arguments occurring in \eqref{eq:antider} are
+\[
+\frac1W=\frac{\bar W}3,\quad\frac1{\bar W}=\frac W3,\quad\frac{1-\xi}W=\frac{\bar W}3,\quad\frac{1-\xi}{\bar W}=-z_0,\quad\frac2W=1+z_0,
+\]
+and hence
+\begin{align}
+\sA(\xi)&=\Li_2(-z_0)-\Li_2(\bar W/3)+\frac{i\pi\ell_3}3-\frac{\pi^2}9,\label{eq:Axi}\\
+\sA(-1)&=2\Rea\Li_2(1+z_0)-2\Rea\Li_2(W/3)-\ell_2\ell_3+\ell_2^2 .\label{eq:Am1}
+\end{align}
+The duplication formula $\Li_2(z_0)+\Li_2(-z_0)=\frac12\Li_2(z_0^2)$, the relation $u_0+\bar u_0=1$ with the reflection formula $\Li_2(z)+\Li_2(1-z)=\zeta(2)-\log z\log(1-z)$, and the reflection formula at $-z_0$, with $\log(-z_0)=-\ell_3/2-\pi i/2$ and $\log(1+z_0)=\ell_2-\ell_3/2+\pi i/6$, give
+\begin{equation}\label{eq:reals}
+\Rea\Li_2(-z_0)=\frac\cD4,\qquad\Rea\Li_2(u_0)=\frac{5\pi^2}{72}-\frac{\ell_3^2}8,\qquad\Rea\Li_2(1+z_0)=\frac{\pi^2}{12}-\frac\cD4+\frac{\ell_2\ell_3}2-\frac{\ell_3^2}4 .
+\end{equation}
+Then \eqref{eq:Axi}--\eqref{eq:Am1} give $M_\sA=\Rea\Li_2(-z_0)+\Rea\Li_2(u_0)-2\Rea\Li_2(1+z_0)+\ell_2\ell_3-\ell_2^2-\pi^2/9$, which is \eqref{eq:MA}.
+
+\emph{The imaginary part.} Let $\DBW(z)=\Ima\Li_2(z)+\log|z|\arg(1-z)$ be the Bloch--Wigner dilogarithm. It satisfies $\DBW(\bar z)=-\DBW(z)$, $\DBW(-1)=0$, and the five-term relation (see \cite{Lewin,Zhao})
+\begin{equation}\label{eq:five}
+\DBW(x)-\DBW(y)+\DBW(y/x)-\DBW\Bigl(\frac{1-x^{-1}}{1-y^{-1}}\Bigr)+\DBW\Bigl(\frac{1-x}{1-y}\Bigr)=0 .
+\end{equation}
+Moreover $\DBW(\xi)=\mathrm{Cl}_2(\pi/3)=3\sq\cL/4$ and $\DBW(\omega)=2\DBW(\xi)/3$. For $(x,y)=(-\omega,\omega)$ the five arguments in \eqref{eq:five} are $\bar\xi,\omega,-1,-z_0,z_0$, which gives $2\DBW(z_0)=5\DBW(\xi)/3$. For $(x,y)=(\xi,\omega)$ they are $\xi,\omega,\xi,\bar u_0,u_0$, which gives $2\DBW(u_0)=-4\DBW(\xi)/3$. Hence
+\[
+\DBW(z_0)=\tfrac56\DBW(\xi),\qquad\DBW(u_0)=-\tfrac23\DBW(\xi).
+\]
+Since $\arg(1-u_0)=\pi/6$ and $\arg(1-z_0)=-\pi/6$, we have $\Ima\Li_2(u_0)-\Ima\Li_2(z_0)=\DBW(u_0)-\DBW(z_0)+\pi\ell_3/6$. Taking imaginary parts in \eqref{eq:Axi} (note $\Ima\Li_2(-z_0)=-\Ima\Li_2(z_0)$ and $\Ima\Li_2(\bar W/3)=-\Ima\Li_2(u_0)$),
+\[
+N_\sA=\DBW(u_0)-\DBW(z_0)+\frac{\pi\ell_3}2=\frac{\pi\ell_3}2-\frac32\DBW(\xi)=\frac{\pi\ell_3}2-\frac{9\sq}8\cL .
+\]
+
+\emph{Evaluation of $\sC$.} With $v=1+i\sq=2\xi$, the values of $G_\sC$ give
+\[
+M_\sC=-\frac{4\pi^2}9+2\Rea\{\Li_2(v)+\Li_2(v^{-1})\}+2\ell_2^2 .
+\]
+The inversion formula $\Li_2(v)+\Li_2(v^{-1})=-\pi^2/6-\frac12\log^2(-v)$, with $\log(-v)=\ell_2-2\pi i/3$, gives $\Rea\{\Li_2(v)+\Li_2(v^{-1})\}=\pi^2/18-\ell_2^2/2$, and \eqref{eq:MC} follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:nine} for \texorpdfstring{$S_3,\dots,S_9$}{S3,...,S9}}
+
+The rational factors in $S_3,\dots,S_9$ decompose into partial fractions $\sum_a\gamma_a/(6k+a)$ as in Table~\ref{tab:pf}; in every row $\sum_a\gamma_a=0$, so Lemma~\ref{lem:boundary} applies.
+
+\begin{table}[ht]
+\centering
+\caption{Partial fractions $\sum\gamma_a/(6k+a)$ of the rational factors; an entry $(a,\gamma_a)$ is the term $\gamma_a/(6k+a)$.}\label{tab:pf}
+\begin{tabular}{ll}
+\toprule
+Sum & Pairs $(a,\gamma_a)$\\
+\midrule
+$S_3,S_4$ & $(1,\tfrac29),\ (2,-\tfrac29),\ (4,-\tfrac29),\ (5,\tfrac29)$\\
+$S_5$ & $(1,\tfrac1{45}),\ (-1,\tfrac1{45}),\ (4,-\tfrac1{45}),\ (-4,-\tfrac1{45})$\\
+$S_6$ & $(1,-\tfrac1{45}),\ (-1,-\tfrac1{45}),\ (4,\tfrac1{45}),\ (-4,\tfrac1{45})$\\
+$S_7$ & $(1,-\tfrac29),\ (-1,\tfrac29),\ (4,\tfrac29),\ (2,-\tfrac29)$\\
+$S_8$ & $(5,\tfrac19),\ (1,-\tfrac19),\ (2,-\tfrac19),\ (-2,\tfrac19)$\\
+$S_9$ & $(-1,\tfrac19),\ (-5,-\tfrac19),\ (2,-\tfrac19),\ (-2,\tfrac19)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Write $\kappa_{j,p}=\sum_a\gamma_a\xi^{-pa}$, summed over the row of $S_j$. Direct substitution gives:
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$j$ & $\kappa_{j,1}$ & $\kappa_{j,2}$ & $\kappa_{j,3}$ & $\kappa_{j,4}$ & $\kappa_{j,5}$\\
+\midrule
+$3,4$ & $4/9$ & $0$ & $-8/9$ & $0$ & $4/9$\\
+$5$ & $2/45$ & $0$ & $-4/45$ & $0$ & $2/45$\\
+$6$ & $-2/45$ & $0$ & $4/45$ & $0$ & $-2/45$\\
+$7$ & $4i\sq/9$ & $0$ & $0$ & $0$ & $-4i\sq/9$\\
+$8,9$ & $2i\sq/9$ & $0$ & $0$ & $0$ & $-2i\sq/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since the weights are real, $\mathcal F_w(\xi^5)=\overline{\mathcal F_w(\xi)}$ and $\mathcal F_w(-1)$ is real. Lemma~\ref{lem:boundary} therefore gives, with $e_j=E(w;\gamma)$ for the weight and row of $S_j$,
+\begin{equation}\label{eq:Sjfourier}
+\begin{gathered}
+S_3=\tfrac4{27}M_\sA+e_3,\qquad S_4=\tfrac4{27}M_\sB+e_4,\qquad S_5=\tfrac2{135}M_\sB+e_5,\qquad S_6=-\tfrac2{135}M_\sC+e_6,\\
+S_7=-\tfrac4{9\sq}N_\sA+e_7,\qquad S_8=-\tfrac2{9\sq}N_\sA+e_8,\qquad S_9=-\tfrac2{9\sq}N_\sA+e_9 .
+\end{gathered}
+\end{equation}
+
+\emph{The corrections $e_j$.} Reading the shifts and coefficients from Table~\ref{tab:pf} and applying \eqref{eq:Ecorr} gives
+\begin{align*}
+e_3&=\tfrac23\{Q(1,2)+Q(1,4)+Q(2,4)-Q(1,5)-Q(2,5)-Q(4,5)\},\\
+e_4&=\tfrac23\{Q(1,2)+Q(1,4)-Q(1,5)\},\\
+e_5&=\tfrac1{15}\{Q(1,4)-Q(2,5)+Q(5,5)\},\\
+e_6&=\tfrac1{15}\{-Q(1,4)-Q(2,2)+Q(2,5)-Q(5,5)\},\\
+e_7&=\tfrac23\{Q(1,2)-Q(1,4)-Q(2,4)+Q(5,5)\},\\
+e_8&=\tfrac13\{Q(1,2)-Q(1,5)-Q(2,5)+Q(4,4)\},\\
+e_9&=\tfrac13\{-Q(1,1)-Q(1,4)-Q(1,5)+Q(4,4)+Q(4,5)+Q(5,5)\}.
+\end{align*}
+To evaluate them via \eqref{eq:Q} we need
+\begin{align*}
+\psi(\tfrac16)&=-\gamma-\tfrac{\pi\sq}2-2\ell_2-\tfrac32\ell_3,&\psi(\tfrac13)&=-\gamma-\tfrac\pi{2\sq}-\tfrac32\ell_3,\\
+\psi(\tfrac23)&=-\gamma+\tfrac\pi{2\sq}-\tfrac32\ell_3,&\psi(\tfrac56)&=-\gamma+\tfrac{\pi\sq}2-2\ell_2-\tfrac32\ell_3,
+\end{align*}
+which follow from $\psi(\frac12)=-\gamma-2\ell_2$, the reflection formula $\psi(1-z)-\psi(z)=\pi\cot\pi z$ and the multiplication formulas; and
+\begin{align*}
+\psi_1(\tfrac16)&=2\pi^2+\tfrac{45}2\cL,&\psi_1(\tfrac13)&=\tfrac{2\pi^2}3+\tfrac92\cL,\\
+\psi_1(\tfrac23)&=\tfrac{2\pi^2}3-\tfrac92\cL,&\psi_1(\tfrac56)&=2\pi^2-\tfrac{45}2\cL .
+\end{align*}
+For instance $\psi_1(\frac16)=36\sum_{j\ge0}(6j+1)^{-2}$, and splitting $\zeta(2)$ and $\cL$ into residue classes modulo $6$ gives the first value; the others are similar. Substitution yields
+\begin{equation}\label{eq:ej}
+\begin{aligned}
+e_3&=\tfrac{16\ell_2}{27}-\tfrac\pi{36\sq},&e_4&=\tfrac{8\ell_2}{27}+\tfrac{11\pi}{108\sq},\\
+e_5&=\tfrac{\pi^2}{270}-\tfrac\cL{24}+\tfrac{2\ell_2}{135},&e_6&=-\tfrac{2\pi^2}{405}+\tfrac\cL{30}-\tfrac{2\ell_2}{135},\\
+e_7&=-\tfrac\pi{54\sq}+\tfrac{\pi^2}{27}-\tfrac{5\cL}{12}+\tfrac{4\ell_2}{27},&e_8&=-\tfrac{5\pi}{216\sq}+\tfrac{\pi^2}{162}-\tfrac\cL{24}+\tfrac{4\ell_2}{27},\\
+e_9&=-\tfrac{5\pi}{216\sq}+\tfrac{\pi^2}{162}-\tfrac{11\cL}{24}-\tfrac{4\ell_2}{27}.
+\end{aligned}
+\end{equation}
+Combining \eqref{eq:Sjfourier}, \eqref{eq:ej} and Lemma~\ref{lem:MN} gives \eqref{eq:S3}--\eqref{eq:S9}. \qed
+
+%======================================================================
+\section{The two trilogarithmic sums}\label{sec:weight3}
+%======================================================================
+
+For $a,b\ge1$ we use the double polylogarithm
+\[
+\Li_{a,b}(x,y)=\sum_{n>m\ge1}\frac{x^ny^m}{n^am^b}.
+\]
+For $|x|=|y|=1$ and $a\ge2$ it converges absolutely; the case $\Li_{1,2}(z,z)$ is defined by analytic continuation from $|z|<1$, as explained in the proof of Lemma~\ref{lem:cubic}.
+
+\begin{lemma}\label{lem:S1S2}
+\begin{equation}\label{eq:S1plus4S2}
+S_1+4S_2=\frac\pi{3\sq}-\frac{2\pi^2}{27}+\frac12\cL+\frac{13}{27}\zeta(3)-\frac{2\pi^3}{81\sq}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The partial fractions
+\[
+\begin{gathered}
+\frac{2k+1}{(3k+1)^2(3k+2)^2}=\frac13\Bigl(\frac1{(3k+1)^2}-\frac1{(3k+2)^2}\Bigr),\\
+\frac k{(3k-1)^2(3k+1)^2}=\frac1{12}\Bigl(\frac1{(3k-1)^2}-\frac1{(3k+1)^2}\Bigr),
+\end{gathered}
+\]
+together with the shift $k\mapsto k+1$ in the first part of $S_2$ and $p_{k+1}-p_k=3/(3k+1)+3/(3k+2)$, give
+\[
+S_1+4S_2=\sum_{k\ge0}\Bigl(\frac1{(3k+1)(3k+2)^2}+\frac1{(3k+2)^3}\Bigr).
+\]
+With $1/[x(x+1)^2]=1/x-1/(x+1)-1/(x+1)^2$, the first part equals $\pi/(3\sq)-2\pi^2/27+\cL/2$, by the reflection formula for $\psi$ and the trigamma values above. For the second, $\sum_{k\ge0}(3k+2)^{-3}=\frac12\bigl(\frac{26}{27}\zeta(3)-L(3,\chi_{-3})\bigr)$ and $L(3,\chi_{-3})=4\pi^3/(81\sq)$.
+\end{proof}
+
+\begin{lemma}[A cubic polylogarithm identity]\label{lem:cubic}
+\begin{equation}\label{eq:cubic}
+\Ima\bigl\{2\Li_{2,1}(\omega,1)-\Li_{2,1}(\omega,\omega)-\Li_{2,1}(\omega,\omega^2)\bigr\}=-3\cP-\frac{\pi\ell_3^2}4-\frac{13\pi^3}{108}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The first term.} Let
+\[
+U(z)=\zeta(3)+\tfrac12\log z\,\log^2(1-z)+\log(1-z)\Li_2(1-z)-\Li_3(1-z).
+\]
+Since $\sum_{n\ge1}H_{n-1}z^n/n=\frac12\log^2(1-z)$, differentiation shows
+\begin{equation}\label{eq:U}
+\Li_{2,1}(z,1)=U(z).
+\end{equation}
+
+\emph{The third term.} Group the terms of $\Li_{2,1}(z,z^{-1})=\sum_{n>m}z^{n-m}/(n^2m)$ by $r=n-m$. Since $\sum_{m\ge1}\frac1{m(m+r)^2}=\frac{H_r}{r^2}-\frac{\zeta(2)-H_r^{(2)}}r$, where $H_r^{(2)}=\sum_{j\le r}j^{-2}$, and
+\[
+\sum_{r\ge1}\frac{H_rz^r}{r^2}=U(z)+\Li_3(z),\qquad\sum_{r\ge1}\frac{H^{(2)}_rz^r}r=\Li_3(z)-\Li_2(z)\log(1-z)-2U(z)
+\]
+(the second because $\sum_rH_r^{(2)}z^r=\Li_2(z)/(1-z)$; both sides vanish at $z=0$), we obtain
+\begin{equation}\label{eq:Linv}
+\Li_{2,1}(z,z^{-1})=2\Li_3(z)-U(z)+\{\zeta(2)-\Li_2(z)\}\log(1-z),
+\end{equation}
+first for $0<|z|<1$ and then, by continuity, at $z=\omega$.
+
+\emph{The second term.} We use the stuffle relation
+\begin{equation}\label{eq:stuffle}
+\Li_1(z)\Li_2(z)=\Li_{1,2}(z,z)+\Li_{2,1}(z,z)+\Li_3(z^2),
+\end{equation}
+so it suffices to evaluate $\sG(z)=\Li_{1,2}(z,z)=\sum_{n>m}z^{n+m}/(nm^2)$. For $|z|<1$, differentiating and using $2\sum_{n>m}z^{n+m}/(nm)=\log^2(1-z)-\Li_2(z^2)$ gives
+\begin{equation}\label{eq:Gprime}
+\sG'(z)=\frac{\Li_2(z^2)}{1-z}+\frac{\log^2(1-z)-\Li_2(z^2)}{2z}.
+\end{equation}
+For $0<z<1$ define
+\begin{equation}\label{eq:V}
+\begin{aligned}
+V(z)={}&\Li_3(1-z^2)+\Li_3(1-z)-\Li_3\Bigl(\frac1{1+z}\Bigr)-\Li_3(z)+\Li_3\Bigl(\frac z{1+z}\Bigr)-\zeta(3)\\
+&-\log(1-z^2)\bigl(\zeta(2)+\Li_2(1-z)\bigr)+\log(1+z)\Li_2(z)+\tfrac12\log z\,\log^2(1-z^2).
+\end{aligned}
+\end{equation}
+Differentiating term by term with $\Li_s'(z)=\Li_{s-1}(z)/z$, $\Li_1(z)=-\log(1-z)$ and the dilogarithm reflection formula gives exactly the right side of \eqref{eq:Gprime}; and $V(z)\to0$ as $z\to0^+$. Hence $\sG(z)=V(z)$ for $0<z<1$.
+
+Now continue along $z=\varrho e^{it}$, $0\le t\le2\pi/3$, with $\varrho<1$ close to $1$, and then let $\varrho\uparrow1$. On this path the argument $1-z^2$ crosses the cut $(1,\infty)$ once, at $t=\pi/2$, from the lower to the upper half-plane; no other polylogarithm argument in \eqref{eq:V} crosses its cut, and the logarithms stay on their principal branches. For $u>1$ the boundary values satisfy $\Li_3(u+i0)-\Li_3(u-i0)=\pi i\log^2u$ (integrate the jump $\pi i\log u\cdot du/u$ of $\Li_2$). So the continued value is
+\begin{equation}\label{eq:Gomega}
+\sG(\omega)=V_{\rm pr}(\omega)-\pi i\log^2(1-\omega^2),
+\end{equation}
+where $V_{\rm pr}$ means that every term of \eqref{eq:V} is taken on its principal branch.
+
+To evaluate imaginary parts we use $1+\omega=\xi$, $1-\omega=W$, $1-\omega^2=\bar W$, $1/(1+\omega)=\bar\xi$, $\omega/(1+\omega)=\xi$, and
+\[
+\begin{gathered}
+\log\omega=\tfrac{2\pi i}3,\qquad\log\xi=\tfrac{\pi i}3,\qquad\log\bar W=\tfrac{\ell_3}2+\tfrac{\pi i}6,\qquad\Rea\Li_2(\omega)=-\tfrac{\pi^2}{18},\qquad\Ima\Li_2(\omega)=\tfrac{\sq}2\cL,\\
+\Li_2(\omega)+\Li_2(W)=\zeta(2)-\log\omega\log W,\qquad\Ima\Li_3(\xi)=\tfrac{5\pi^3}{162},\qquad\Ima\Li_3(\omega)=\tfrac{2\pi^3}{81}.
+\end{gathered}
+\]
+These give $\Ima V_{\rm pr}(\omega)=\frac{\sq}4\cL\ell_3+\frac{\pi\ell_3^2}4-\frac{\pi^3}{27}$, while the correction in \eqref{eq:Gomega} has imaginary part $-\pi\ell_3^2/4+\pi^3/36$. Therefore
+\[
+\Ima\Li_{1,2}(\omega,\omega)=\frac{\sq}4\cL\ell_3-\frac{\pi^3}{108}.
+\]
+Similarly, \eqref{eq:U} and \eqref{eq:Linv} give
+\[
+\Ima U(\omega)=-\cP-\frac{\pi\ell_3^2}{12}-\frac{\pi^3}{36}-\frac{\sq}4\cL\ell_3,\qquad
+\Ima\Li_{2,1}(\omega,\omega^2)=\cP+\frac{\pi\ell_3^2}{12}+\frac{13\pi^3}{324},
+\]
+and \eqref{eq:stuffle} with $\Li_1(\omega)=-\log W$ gives
+\[
+\Ima\Li_{2,1}(\omega,\omega)=-\frac{\sq}2\cL\ell_3+\frac{2\pi^3}{81}.
+\]
+Combining the last three displays with \eqref{eq:U} proves \eqref{eq:cubic}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nine} for $S_1$ and $S_2$]
+The weight is $p_k=3\sum_{m\le3k,\,3\nmid m}1/m$. Using the partial fractions of Lemma~\ref{lem:S1S2}, the term $1/(3k+1)^2$ pairs with $n=3k+1$ and the term $1/(3k+2)^2$ with $n=3k+2$; for $n=3k+2$ the index $m=3k+1$ is allowed in $m<n$ but not in $p_k$. This gives
+\begin{equation}\label{eq:S1double}
+S_1=\sum_{n>m\ge1}\frac{\chi_{-3}(n)\one_{3\nmid m}}{n^2m}+\sum_{k\ge0}\frac1{(3k+1)(3k+2)^2},
+\end{equation}
+and the last series is $\pi/(3\sq)-2\pi^2/27+\cL/2$ (proof of Lemma~\ref{lem:S1S2}). In the double sum insert
+\[
+\chi_{-3}(n)=\frac{\omega^n-\omega^{2n}}{i\sq},\qquad\one_{3\nmid m}=\frac{2-\omega^m-\omega^{2m}}3 ;
+\]
+combining complex-conjugate terms gives
+\[
+S_1=\frac\pi{3\sq}-\frac{2\pi^2}{27}+\frac12\cL+\frac2{3\sq}\Ima\bigl\{2\Li_{2,1}(\omega,1)-\Li_{2,1}(\omega,\omega)-\Li_{2,1}(\omega,\omega^2)\bigr\}.
+\]
+Lemma~\ref{lem:cubic} now gives \eqref{eq:S1}, and Lemma~\ref{lem:S1S2} then gives \eqref{eq:S2}.
+\end{proof}
+
+%======================================================================
+\section{The thirteen accelerated series}\label{sec:thirteen}
+%======================================================================
+
+Write $(x)_n=\Gamma(x+n)/\Gamma(x)$ for the rising factorial (Pochhammer symbol), and put
+\begin{equation}\label{eq:phitheta}
+\phi_{a,b}(n)=\Bigl(-\frac14\Bigr)^n\frac{(1)_n(\frac12)_n}{(a)_n(b)_n},\qquad
+\theta_{a,b}(n)=\Bigl(-\frac14\Bigr)^n\frac{(1)_n^3}{(\frac32)_n(a)_n(b)_n},
+\end{equation}
+where $(1)_n^3=(n!)^3$. Let $T_{19},\dots,T_{31}$ denote the thirteen rapidly convergent series of \cite[(19)--(31)]{LC26}; their definitions are recalled in Appendix~\ref{app:defs}. Their terms decrease like $4^{-n}$ up to powers of $n$.
+
+\begin{theorem}\label{thm:thirteen}
+The four series connected with $S_1,S_2$ are
+\begin{align}
+T_{19}&=-\frac4{\sq}\bigl(36\cP+3\pi\ell_3^2+\pi^3\bigr),&
+T_{20}&=\frac4{\sq}\bigl(36\cP+3\pi\ell_3^2+\tfrac73\pi^3\bigr),\label{eq:T1920}\\
+T_{21}&=-18\cL-\frac1{\sq}\bigl(72\cP+6\pi\ell_3^2+2\pi^3\bigr),&
+T_{22}&=72\cL+\frac1{\sq}\bigl(72\cP+6\pi\ell_3^2+\tfrac{14}3\pi^3\bigr),\label{eq:T2122}
+\end{align}
+and the other nine are
+\begin{align}
+T_{23}&=-32\cD-16\ell_3^2+\tfrac{128}3\ell_2^2+\tfrac{80\pi^2}9,&
+T_{24}&=-16\cD-8\ell_3^2+\tfrac{8\pi^2}9,\label{eq:T2324}\\
+T_{25}&=-\tfrac{16}3\cD-\tfrac83\ell_3^2+\tfrac{8\pi^2}3,&
+T_{26}&=1+\tfrac23\cD+\tfrac13\ell_3^2-\tfrac83\ell_2-\tfrac{\pi^2}{27},\label{eq:T2526}\\
+T_{27}&=\tfrac89\ell_2^2-\tfrac83\ell_2-\tfrac{4\pi^2}{27},&
+T_{28}&=-\tfrac89\ell_2^2-\tfrac23\ell_2-\tfrac{4\pi^2}{27},\label{eq:T2728}\\
+T_{29}&=6\cL+\tfrac{8\pi}{\sq}-\tfrac{4\pi\ell_3}{\sq},&
+T_{30}&=6\cL-\tfrac{4\pi\ell_3}{\sq},\label{eq:T2930}\\
+T_{31}&=-6\cL-\tfrac{24}5-\tfrac{48\pi}{5\sq}+\tfrac{4\pi\ell_3}{\sq}.\label{eq:T31}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Each identity \cite[(19)--(31)]{LC26} expresses $T_j$ as a combination of one harmonic sum $S_i$ and a series $R_j$ without harmonic numbers (the remaining terms on the left side of the identity in \cite{LC26}). For $j=23,\dots,31$:
+\begin{equation}\label{eq:TR}
+\begin{gathered}
+T_{23}=144R_{23}-288S_3,\qquad T_{24}=288R_{24}-288S_4,\qquad T_{25}=24R_{25}-96S_4,\\
+T_{26}=R_{26}+120S_5,\qquad T_{27}=R_{27}-60S_6,\qquad T_{28}=R_{28}+60S_6,\\
+T_{29}=R_{29}+18S_7,\qquad T_{30}=R_{30}+36S_8,\qquad T_{31}=R_{31}-36S_9,
+\end{gathered}
+\end{equation}
+with the rational-series values from \cite{LC26}:
+\begin{gather*}
+R_{23}=\tfrac{32\ell_2}{27}-\tfrac\pi{18\sq},\qquad R_{24}=\tfrac{8\ell_2}{27}-\tfrac{\pi^2}{27}+\tfrac{11\pi}{108\sq},\qquad R_{25}=\tfrac{32\ell_2}{27}-\tfrac{4\pi^2}{81}+\tfrac{11\pi}{27\sq},\\
+R_{26}=1+5\cL-\tfrac{40\ell_2}9,\qquad R_{27}=2\cL-\tfrac{32\ell_2}9-\tfrac{4\pi^2}{27},\qquad R_{28}=-2\cL+\tfrac{2\ell_2}9-\tfrac{4\pi^2}{27},\\
+R_{29}=\tfrac{25\pi}{3\sq}-\tfrac{8\ell_2}3-\tfrac{2\pi^2}3+\tfrac92\cL,\qquad R_{30}=-\tfrac32\cL-\tfrac{16\ell_2}3-\tfrac{2\pi^2}9+\tfrac{5\pi}{6\sq},\\
+R_{31}=-\tfrac{27}2\cL-\tfrac{313\pi}{30\sq}-\tfrac{24}5-\tfrac{16\ell_2}3+\tfrac{2\pi^2}9 .
+\end{gather*}
+(Proposition~\ref{prop:R29} gives an equivalent form of the value of $R_{29}$.) For $j=19,\dots,22$ the identities of \cite{LC26} read
+\begin{equation}\label{eq:T19to22}
+\begin{aligned}
+T_{19}&=\tfrac{16\pi^3}{9\sq}+8\zeta(2,\tfrac23)-8\pi\sq+72S_1,&
+T_{20}&=\tfrac{32\pi^3}{9\sq}-8\zeta(2,\tfrac23)+8\pi\sq-72S_1,\\
+T_{21}&=\tfrac{8\pi^2}3+\tfrac{52}3\zeta(3)-4\zeta(2,\tfrac13)-144S_2,&
+T_{22}&=16\zeta(2,\tfrac13)-\tfrac{52}3\zeta(3)-\tfrac{32\pi^2}3+\tfrac{8\pi^3}{3\sq}+144S_2 .
+\end{aligned}
+\end{equation}
+With $\zeta(2,\frac13)=\frac{2\pi^2}3+\frac92\cL$ and $\zeta(2,\frac23)=\frac{2\pi^2}3-\frac92\cL$ (the trigamma values of Section~\ref{sec:fourier}), substituting Theorem~\ref{thm:nine} gives all thirteen formulas.
+\end{proof}
+
+Two consequences are immediate:
+\begin{equation}\label{eq:relations}
+3T_{25}-T_{24}=\frac{64\pi^2}9,\qquad T_{29}-T_{30}=\frac{8\pi}{\sq}.
+\end{equation}
+
+%======================================================================
+\section{The rational series in identity (29)}\label{sec:R29}
+%======================================================================
+
+\begin{proposition}\label{prop:R29}
+The rational series
+\[
+R_{29}=\sum_{k\ge0}\frac{9(4k+1)(5-57k-531k^2-702k^3)}{(3k+1)^2(3k+2)^2(6k+1)(6k-1)^2}
+\]
+equals
+\begin{equation}\label{eq:R29}
+R_{29}=\frac{25\pi}{3\sq}-\frac83\log2-\frac{2\pi^2}3+\frac92\cL .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The summand has the partial-fraction decomposition
+\[
+\frac4{6k+1}-\frac{12}{6k-1}-\frac{12}{(6k-1)^2}-\frac{11}{3k+2}+\frac3{(3k+2)^2}+\frac{15}{3k+1}-\frac3{(3k+1)^2}.
+\]
+The coefficients of the terms of order $1/k$ sum to zero ($\frac46-\frac{12}6-\frac{11}3+\frac{15}3=0$), so these terms may be grouped and summed by $\sum_{k\ge0}\bigl(\frac1{k+a}-\frac1{k+b}\bigr)=\psi(b)-\psi(a)$; the squared terms are trigamma values, $\sum_{k\ge0}(k+a)^{-2}=\psi_1(a)$. The recurrences and reflection formulas for $\psi$ and $\psi_1$, together with $\psi_1(\frac13)-\psi_1(\frac23)=9\cL$, give \eqref{eq:R29}.
+\end{proof}
+
+Li and Chu state the value as
+\[
+R_{29}=12+\frac{25\pi}{3\sq}-\frac{16\pi^2}9-\frac83\log2+\frac13\zeta(2,\tfrac23)+\frac43\zeta(2,\tfrac43).
+\]
+Since $\zeta(2,\frac43)=\zeta(2,\frac13)-9$ and $\zeta(2,\frac13),\zeta(2,\frac23)$ are as above, this is exactly \eqref{eq:R29}; so the two forms are equivalent, and \eqref{eq:R29} shows that the Hurwitz values combine into the single constant $\cL$.
+
+\begin{remark}
+The nine sums fall into two classes. The seven with $6$-periodic weights reduce to dilogarithms; the two with $3$-periodic weight need trilogarithms. In particular, besides elementary constants, the seven weight-two evaluations involve only $\Li_2(-1/3)$ and $L(2,\chi_{-3})$. The residue-class method applies to harmonic weights supported on other residue classes as well: if the partial-fraction coefficients of the rational factor sum to zero, the zero Fourier mode disappears, and what remains is a finite combination of polylogarithm values at roots of unity and explicit boundary corrections.
+\end{remark}
+
+%======================================================================
+\appendix
+\section{Definitions of the accelerated series}\label{app:defs}
+%======================================================================
+
+The first four series use $\theta_{a,b}$ from \eqref{eq:phitheta}:
+\begin{align*}
+T_{19}&=\sum_{n\ge0}\theta_{\frac43,\frac53}(n)\bigl[(11+15n)(2O_{n+1}-3H_n)-6\bigr],\\
+T_{20}&=\sum_{n\ge0}\theta_{\frac43,\frac53}(n)\bigl[(11+15n)(9H_{3n+2}-2O_{n+1})-21\bigr],\\
+T_{21}&=\sum_{n\ge0}\theta_{\frac23,\frac43}(n)\bigl[3(11+21n)+(2+3n)(7+15n)(3H_n-2O_{n+1})\bigr],\\
+T_{22}&=\sum_{n\ge0}\theta_{\frac23,\frac43}(n)\bigl[3(7+6n)+(2+3n)(7+15n)(2O_{n+1}-9H_{3n+1})\bigr].
+\end{align*}
+For $23\le j\le31$, $T_j=\sum_{n\ge0}\phi_{a_j,b_j}(n)f_j(n)$ with $a_j,b_j,f_j$ as in Table~\ref{tab:defs}. None of the Pochhammer symbols in the denominators vanishes, and all thirteen series converge geometrically.
+
+\begin{table}[ht]
+\centering
+\caption{The nine series with the factor $\phi_{a,b}(n)$.}\label{tab:defs}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{cll}
+\toprule
+$j$ & $(a_j,b_j)$ & $f_j(n)$\\
+\midrule
+23 & $(\frac43,\frac53)$ & $(17+30n)(H_n+6O_{3n+1})+\frac{36(3+4n)}{5+6n}$\\
+24 & $(\frac43,\frac53)$ & $(17+30n)H_{2n}+\frac{3(5+4n)}{2(1+n)}$\\
+25 & $(\frac43,\frac53)$ & $(17+30n)H_{6n+4}-\frac{137+536n+684n^2+288n^3}{6(1+n)(1+2n)(5+6n)}$\\
+26 & $(\frac13,\frac23)$ & $\frac{53+136n+84n^2}{16(1+n)(2+3n)}+\frac{(5+6n)(19+30n)H_{2n}}{24(2+3n)}$\\
+27 & $(\frac13,\frac23)$ & $\frac{(1+2n)(5+6n)^2}{16(1+n)(2+3n)^2}+\frac{(5+6n)(19+30n)(3H_{3n}-H_n)}{48(2+3n)}$\\
+28 & $(\frac13,\frac23)$ & $\frac{(3+2n)(5+6n)(7+12n)}{16(1+n)(2+3n)(1+6n)}+\frac{(5+6n)(19+30n)(3O_{3n}-O_n)}{24(2+3n)}$\\
+29 & $(\frac56,\frac76)$ & $6+(13+30n)H_{2n+1}$\\
+30 & $(\frac16,\frac56)$ & $\frac{(2+3n)(23+30n)H_{2n}}{(1+6n)(5+6n)}+\frac{1+54n+72n^2}{2(1+2n)(1+6n)(5+6n)}$\\
+31 & $(\frac16,\frac56)$ & $\frac{3(13+42n)}{10}+(2+3n)(1+6n)H_{2n+1}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification scripts}\label{app:verification}
+
+The accompanying repository contains Python scripts (standard library only, double precision); \texttt{python3 verification/run\_all.py} runs them in a few seconds. Independently of the proofs:
+\begin{itemize}[leftmargin=*]
+\item each $S_j$ is summed directly from its definition: the first $3000$ terms exactly, and the tail from the exact asymptotic expansion of the summand in powers of $1/k$ and $\log k$ (via the Bernoulli-polynomial expansion of $\psi$), summed by the Euler--Maclaurin formula. All nine values in Theorem~\ref{thm:nine} agree to about $10^{-16}$;
+\item $\sA$ and $\sC$ are computed by numerical integration of \eqref{eq:ACprime}, which confirms Lemma~\ref{lem:MN}, the formula \eqref{eq:fourier} for each $S_j$, Table~\ref{tab:pf}, the $\kappa_{j,p}$, the corrections $e_j$ and the Bloch--Wigner facts;
+\item the depth-two values $\Li_{2,1}(\omega,\omega^t)$ are summed directly, which confirms Lemma~\ref{lem:cubic}, \eqref{eq:U}, \eqref{eq:Linv}, the continuation \eqref{eq:Gomega} (against the stuffle relation) and \eqref{eq:S1double};
+\item the thirteen series of Appendix~\ref{app:defs} are summed directly and agree with Theorem~\ref{thm:thirteen} to about $10^{-14}$; \eqref{eq:TR}, \eqref{eq:T19to22}, \eqref{eq:relations} and Proposition~\ref{prop:R29} are also checked.
+\end{itemize}
+
+\section*{Declarations}
+\textbf{Author contributions.} Sumit Kumar Jha is the sole author and is responsible for the mathematical content, computational verification, interpretation, writing and final approval of the manuscript.\\
+\textbf{Funding.} No funding was received for this work.\\
+\textbf{Conflicts of interest.} The author declares no conflicts of interest.\\
+\textbf{Data availability.} No data were generated. Verification scripts are available at \url{https://github.com/ramanujamath/li-chu-harmonic-multisums}.\\
+\textbf{Use of AI-assisted tools.} AI-assisted tools were used in exploratory algebra and language editing. The author is responsible for the mathematical arguments and the final text.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bailey}
+W.~N. Bailey, \emph{Generalized Hypergeometric Series}, Cambridge University Press, Cambridge, 1935.
+
+\bibitem{ChuZhang}
+W.~Chu and W.~Zhang, Accelerating Dougall's ${}_5F_4$-sum and infinite series involving $\pi$, \emph{Math. Comp.} \textbf{83} (2014), 475--512.
+
+\bibitem{LC23}
+C.~Li and W.~Chu, Series of convergence rate $-1/4$ containing harmonic numbers, \emph{Axioms} \textbf{12} (2023), article 513, \url{https://doi.org/10.3390/axioms12060513}.
+
+\bibitem{LC25}
+C.~Li and W.~Chu, Five classes of binomial/harmonic series of convergence rate $-1/4$, \emph{AIMS Math.} \textbf{10} (2025), 16264--16290, \url{https://doi.org/10.3934/math.2025727}.
+
+\bibitem{LC26}
+C.~Li and W.~Chu, Infinite series of convergence rate $-1/4$ about generalized harmonic numbers, \emph{Electron. Res. Arch.} \textbf{34} (2026), 5907--5940, \url{https://doi.org/10.3934/era.2026262}.
+
+\bibitem{Lewin}
+L.~Lewin, \emph{Polylogarithms and Associated Functions}, North-Holland, New York, 1981.
+
+\bibitem{XuWang}
+C.~Xu and W.~Wang, Dirichlet type extensions of Euler sums, \emph{C. R. Math.} \textbf{361} (2023), 979--1010, \url{https://doi.org/10.5802/crmath.453}.
+
+\bibitem{Zhao}
+J.~Zhao, Multiple polylogarithm values at roots of unity, \emph{C. R. Math. Acad. Sci. Paris} \textbf{346} (2008), 1029--1032, \url{https://doi.org/10.1016/j.crma.2008.09.011}.
+
+\end{thebibliography}
+
+\end{document}
